@@ -1,0 +1,1 @@
+ALTER TABLE "columns" ADD COLUMN "settings" jsonb DEFAULT '{}'::jsonb NOT NULL;

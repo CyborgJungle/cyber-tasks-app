@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* `dark:` follows the same rules as the tokens: OS preference unless overridden by data-theme. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Design tokens. Light is the default; dark applies automatically when the OS prefers dark
+ * (unless the user forced light), or when the user forces dark via data-theme="dark".
+ */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-cream: #fae7a2;
+  --color-violet: #9b82f7;
+  --color-brand-black: #000000;
+  --color-highlight: var(--highlight);
+  --color-on-highlight: var(--on-highlight);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-card: var(--card-shadow);
+  --shadow-pop: var(--pop-shadow);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f3f3f4;
+  --surface: #ffffff;
+  --surface-2: #f6f6f7;
+  --surface-3: #ececee;
+  --line: #ebebed;
+  --line-2: #dadade0;
+  --ink: #18181b;
+  --ink-2: #55555e;
+  --ink-3: #8d8d96;
+  --accent: #7357f0;
+  --accent-hover: #6447e0;
+  --on-accent: #ffffff;
+  --highlight: #fbefc4;
+  --on-highlight: #18181b;
+  --logo-ring: transparent;
+  --danger: #dc3b40;
+  --success: #24945f;
+  --warning: #d9822b;
+  --card-shadow: 0 1px 2px rgba(16, 16, 20, 0.04), 0 1px 1px rgba(16, 16, 20, 0.02);
+  --pop-shadow: 0 12px 32px -8px rgba(16, 16, 20, 0.18), 0 2px 6px rgba(16, 16, 20, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: #0c0c0e;
+    --surface: #151518;
+    --surface-2: #1c1c20;
+    --surface-3: #25252a;
+    --line: #26262b;
+    --line-2: #34343b;
+    --ink: #f3f3f5;
+    --ink-2: #a8a8b2;
+    --ink-3: #74747e;
+    --accent: #9b82f7;
+    --accent-hover: #ad98fa;
+    --on-accent: #0c0c0e;
+    --highlight: color-mix(in oklab, #fae7a2 13%, #151518);
+    --on-highlight: #fae7a2;
+    --logo-ring: rgba(255, 255, 255, 0.14);
+    --danger: #ff6369;
+    --success: #3dd68c;
+    --warning: #ffb057;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --pop-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0c0c0e;
+  --surface: #151518;
+  --surface-2: #1c1c20;
+  --surface-3: #25252a;
+  --line: #26262b;
+  --line-2: #34343b;
+  --ink: #f3f3f5;
+  --ink-2: #a8a8b2;
+  --ink-3: #74747e;
+  --accent: #9b82f7;
+  --accent-hover: #ad98fa;
+  --on-accent: #0c0c0e;
+  --highlight: color-mix(in oklab, #fae7a2 13%, #151518);
+  --on-highlight: #fae7a2;
+  --logo-ring: rgba(255, 255, 255, 0.14);
+  --danger: #ff6369;
+  --success: #3dd68c;
+  --warning: #ffb057;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --pop-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.7), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+::selection {
+  background: color-mix(in oklab, #9b82f7 32%, transparent);
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overscroll-behavior-y: none;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/*
+ * Tinted chip: set --c to a label color. Background and text are mixed against the
+ * current theme so the same color reads well in light and dark.
+ */
+.tint {
+  background: color-mix(in oklab, var(--c) 13%, var(--surface));
+  color: color-mix(in oklab, var(--c) 78%, var(--ink));
+}
+.tint-soft {
+  background: color-mix(in oklab, var(--c) 9%, var(--surface));
+  color: color-mix(in oklab, var(--c) 80%, var(--ink));
+}
+.tint-text {
+  color: color-mix(in oklab, var(--c) 82%, var(--ink));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.animate-fade-in {
+  animation: fade-in 160ms ease-out;
+}
+.animate-pop-in {
+  animation: pop-in 140ms ease-out;
+}
+.animate-slide-in-right {
+  animation: slide-in-right 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.animate-slide-in-left {
+  animation: slide-in-left 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-fade-in,
+  .animate-pop-in,
+  .animate-slide-in-right,
+  .animate-slide-in-left {
+    animation: none;
+  }
+}
+
+/* Sideways trackpad scrolling must never trigger browser back/forward navigation. */
+html,
+body {
+  overscroll-behavior-x: none;
+}
+
+/* While something is being dragged, the pointer is a closed hand everywhere (buttons included). */
+body.dragging,
+body.dragging * {
+  cursor: grabbing !important;
+}
